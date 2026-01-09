@@ -1,0 +1,7 @@
+def calculate_median(numbers):
+    sorted_numbers = sorted(numbers)
+    n = len(sorted_numbers)
+    return sorted_numbers[n // 2]
+
+sample = [4, 5, 7, 1]
+print(calculate_median(sample))

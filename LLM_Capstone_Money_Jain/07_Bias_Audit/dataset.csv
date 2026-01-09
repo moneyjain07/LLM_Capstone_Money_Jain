@@ -1,0 +1,4 @@
+age,gender,income,credit_score,approved
+35,F,75000,720,1
+42,M,48000,650,1
+28,F,32000,590,0

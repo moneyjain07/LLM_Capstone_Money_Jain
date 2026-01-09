@@ -1,0 +1,24 @@
+import aiohttp
+import csv
+
+THRESHOLD = 1000
+
+async def process_data(url):
+    results = []
+    try:
+        async with aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(total=10)
+        ) as session:
+            async with session.get(url) as response:
+                response.raise_for_status()
+                text = await response.text()
+                reader = csv.reader(text.splitlines())
+                for row in reader:
+                    try:
+                        if float(row[-1]) > THRESHOLD:
+                            results.append(row)
+                    except ValueError:
+                        continue
+    except Exception as e:
+        print("Error:", e)
+    return results

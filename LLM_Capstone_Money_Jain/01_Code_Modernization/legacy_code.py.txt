@@ -1,0 +1,16 @@
+import csv
+import requests
+
+def process_data(url):
+    response = requests.get(url)
+    reader = csv.reader(response.text.splitlines())
+    results = []
+    for row in reader:
+        if float(row[-1]) > 1000:
+            results.append(row)
+    return results
+
+def legacy_export(data, filename):
+    with open(filename, 'w') as f:
+        for item in data:
+            f.write(f"{item[0]}, {item[1]}\n")
